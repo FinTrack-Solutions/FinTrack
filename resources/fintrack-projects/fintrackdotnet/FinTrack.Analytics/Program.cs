@@ -14,26 +14,18 @@ builder.Services.AddSwaggerGen();
 // Add CORS
 builder.Services.AddCors(options =>
 {
-    options.AddDefaultPolicy(policy =>
+    options.AddPolicy("DevCors", policy =>
     {
-        if (builder.Environment.IsDevelopment())
-        {
-            policy.AllowAnyOrigin()
-                  .AllowAnyMethod()
-                  .AllowAnyHeader();
-        }
-        else
-        {
-            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "https://yourdomain.com")
-                  .AllowAnyMethod()
-                  .AllowAnyHeader()
-                  .AllowCredentials();
-        }
+        policy.AllowAnyOrigin()   // TODO: disable "allow any" in production
+              .AllowAnyHeader()
+              .AllowAnyMethod();
     });
 });
 
+builder.Services.AddHealthChecks();
+
 // Services
-builder.Services.AddTransient<IDashboardService, DashboardService>();
+builder.Services.AddTransient<IDashboardService, DashboardService>();  //TODO: scoped?
 
 var app = builder.Build();
 
@@ -69,14 +61,13 @@ if (app.Environment.IsDevelopment())
 }
 
 // Use CORS - must be before UseAuthorization and MapControllers
-app.UseCors();
-
-app.UseAuthorization();
+app.UseCors("DevCors");
 
 app.UseMiddleware<ApiGatewayUserContextMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers().RequireCors();
+app.MapControllers();
+app.MapHealthChecks("/health").AllowAnonymous();
 
 app.Run();

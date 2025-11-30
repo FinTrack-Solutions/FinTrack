@@ -12,7 +12,6 @@ import {
 import { ListButton, Show } from "@refinedev/antd";
 import { useApiUrl, useCustom, useGo, useParsed, useShow } from "@refinedev/core";
 import ReactPlayer from "react-player";
-import axios from "axios";
 import { ICourse, ICourseLesson } from "./types";
 import type { DataNode } from "antd/es/tree";
 import { axiosInstance } from "../../../providers/rest-data-provider/utils";
@@ -154,35 +153,35 @@ export const WatchCourse: React.FC = () => {
   };
 
   // === Handle video progress updates ===
-  const handleProgress = React.useCallback((state: { playedSeconds: number; played: number }) => {
-    if (!selectedLesson) return;
+  // const handleProgress = React.useCallback((state: { playedSeconds: number; played: number }) => {
+  //   if (!selectedLesson) return;
     
-    const currentTimestamp = Math.floor(state.playedSeconds);
+  //   const currentTimestamp = Math.floor(state.playedSeconds);
     
-    // Debounce progress updates - only update every 5 seconds
-    if (progressUpdateTimeoutRef.current) {
-      clearTimeout(progressUpdateTimeoutRef.current);
-    }
+  //   // Debounce progress updates - only update every 5 seconds
+  //   if (progressUpdateTimeoutRef.current) {
+  //     clearTimeout(progressUpdateTimeoutRef.current);
+  //   }
     
-    progressUpdateTimeoutRef.current = setTimeout(async () => {
-      try {
-        await axios.post(
-          `${apiUrl}/progress`,
-          {
-            lessonId: selectedLesson.id,
-            currentTimestamp: currentTimestamp,
-          },
-          {
-            headers: {
-              Authorization: axios.defaults.headers.common.Authorization,
-            }
-          }
-        );
-      } catch (error) {
-        console.error("Failed to update progress:", error);
-      }
-    }, 5000);
-  }, [selectedLesson, apiUrl]);
+  //   progressUpdateTimeoutRef.current = setTimeout(async () => {
+  //     try {
+  //       await axios.post(
+  //         `${apiUrl}/progress`,
+  //         {
+  //           lessonId: selectedLesson.id,
+  //           currentTimestamp: currentTimestamp,
+  //         },
+  //         {
+  //           headers: {
+  //             Authorization: axios.defaults.headers.common.Authorization,
+  //           }
+  //         }
+  //       );
+  //     } catch (error) {
+  //       console.error("Failed to update progress:", error);
+  //     }
+  //   }, 5000);
+  // }, [selectedLesson, apiUrl]);
 
   const handleVideoReady = () => {
     setTimeout(() => {
@@ -267,13 +266,13 @@ export const WatchCourse: React.FC = () => {
                 )}
                 {/* Note: ReactPlayer type definitions may show errors but the component works correctly at runtime */}
                 <ReactPlayer
-                  url={presignedUrl}
+                  src={presignedUrl}
                   controls
                   width="100%"
                   height="100%"
                   onReady={handleVideoReady}
-                  onProgress={handleProgress as unknown as (state: { playedSeconds: number; played: number }) => void}
-                  progressInterval={5000}
+                  // onProgress={handleProgress as unknown as (state: { playedSeconds: number; played: number }) => void}
+                  // progressInterval={5000}
                   playing={false}
                   style={{
                     position: "absolute",

@@ -55,7 +55,7 @@ export const CreateCourse: React.FC<CourseFormProps> = ({
             <Input />
           </Form.Item>
           <Form.Item label="Level" name="level">
-            <CourseLevelSelect />
+            <CourseLevelSelect initialValue={0} />
           </Form.Item>
         </Form>
       </Create>

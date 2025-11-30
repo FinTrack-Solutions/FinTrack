@@ -141,10 +141,10 @@ export const ListCourse = () => {
             key: "2",
             children: <CourseTable />,
           },
-          {
-            label: "My courses",
-            key: "1",
-          },
+          // {
+          //   label: "My courses",
+          //   key: "1",
+          // },
         ]}
       />
       <CreateCourse

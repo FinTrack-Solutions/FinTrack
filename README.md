@@ -244,6 +244,72 @@ Cada microserviço expõe documentação Swagger quando executado em modo Develo
 - **CourseLesson**: Lição do módulo
 - **CourseProgress**: Progresso do usuário no curso
 
+## 🗺️ Roadmap
+
+### ✅ Fase 1 - Ambiente Local
+- [x] Criar estrutura inicial do repositório
+- [x] Configurar docker-compose.yml
+- [ ] Criar arquivo .env central
+
+### 🔄 Fase 2 - Autenticação
+- [x] Adicionar Keycloak no docker-compose.yml
+- [x] Criar realm `fintrack`
+- [x] Criar clients `frontend-client` e `gateway-client`
+- [x] Criar roles básicas (user, manager, admin)
+- [ ] Adicionar Identity Provider Google
+- [ ] Integração com e-mails (AWS SES)
+
+### 🔄 Fase 3 - Backend
+- [x] Criar template de microserviço
+- [x] Controle de acesso com [Authorize]
+- [x] Criar Dockerfile para cada serviço
+- [x] Criar migrations e seeds
+- [x] Conectar microserviços ao banco
+- [ ] Adicionar Serilog, Swagger e Health checks
+- [ ] Feature: gestão de usuários
+- [ ] Feature: dashboard principal
+- [ ] Feature: exportação de dados/relatórios
+- [ ] Feature: integração com Open Finance (scraping job)
+- [ ] Feature: integração com investimentos + dashboard
+
+### 🔄 Fase 4 - Frontend
+- [x] Criar app Refine
+- [x] Configurar provider Keycloak
+- [x] Implementar login/logout
+- [x] Testar integração com backend
+- [ ] Criar dashboard
+- [ ] Implementar tela de preferências
+
+### ✅ Fase 5 - Infraestrutura AWS
+- [x] Provisionar VPC e sub-redes
+- [x] Criar RDS Postgres
+- [x] Criar ECS/EKS cluster
+- [x] Criar API Gateway público
+- [x] Implantar Keycloak em ECS
+- [x] Configurar domínio HTTPS (Route53 + ACM)
+- [ ] Desenhar diagramas
+
+### 📋 Fase 6 - CI/CD
+- [ ] Configurar GitHub Actions / GitLab CI
+- [ ] Criar workflow de build e push para ECR
+- [ ] Configurar deploy automático no ECS
+
+### 📋 Fase 7 - Observabilidade
+- [ ] Adicionar logging centralizado
+- [ ] Adicionar health endpoints e monitoramento
+- [ ] Implementar tracing com OpenTelemetry
+- [ ] Revisar CORS e expiração dos tokens
+
+### 📋 Fase 8 - Go-Live
+- [x] Registrar domínio
+- [x] Configurar ACM + Route53
+- [ ] Atualizar Keycloak com URLs públicas
+- [ ] Testar fluxo completo
+- [ ] Fazer smoke tests e métricas iniciais
+
+### 📋 Fase 9 - Integração Langchain
+- [ ] Implementar Q&A
+- [ ] Implementar ações via REST API (MCP?)
 
 ## 🤝 Contribuindo
 

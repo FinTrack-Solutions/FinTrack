@@ -22,7 +22,7 @@ import {
   DashboardResponse,
   TransactionItem,
 } from "./types";
-import { useCustom } from "@refinedev/core";
+import { useApiUrl, useCustom } from "@refinedev/core";
 import { List } from "@refinedev/antd";
 import {
   ArrowDownOutlined,
@@ -36,11 +36,11 @@ const { Title, Text } = Typography;
 // Data sources
 // -----------------------
 
-const periodOptions: PeriodOption[] = [
-  { label: "Mês atual", value: "current" },
-  { label: "Últimos 3 meses", value: "3m" },
-  { label: "Últimos 6 meses", value: "6m" },
-];
+// const periodOptions: PeriodOption[] = [
+//   { label: "Mês atual", value: "current" },
+//   { label: "Últimos 3 meses", value: "3m" },
+//   { label: "Últimos 6 meses", value: "6m" },
+// ];
 
 // const currencyOptions: CurrencyOption[] = [
 //   { label: "R$", value: "BRL" },
@@ -62,11 +62,13 @@ const periodOptions: PeriodOption[] = [
 export default function FinanceDashboard() {
   const { token } = theme.useToken();
 
+  const apiUrl = useApiUrl();
+
   const {
     query: { data: dashResponse, isLoading },
   } = useCustom<DashboardResponse>({
     method: "get",
-    url: `http://localhost:5000/api/dashboard`, // TODO: change to the correct url
+    url: `${apiUrl}/dashboard`, // TODO: change to the correct url
   });
 
   const transactions = dashResponse?.data?.recentTransactions;
@@ -78,17 +80,17 @@ export default function FinanceDashboard() {
   const incomeExpenseDeviation = dashResponse?.data?.incomeExpenseDeviation;
 
   return (
-    <List>
+    <List title="Dashboard">
       <Spin spinning={isLoading}>
         <Space direction="vertical" size="middle" style={{ display: "flex" }}>
           {/* Header */}
           <Row gutter={[16, 16]} justify="space-between" align="middle">
             <Col>
-              <Select
+              {/* <Select
                 defaultValue="current"
                 options={periodOptions}
                 style={{ width: 160, marginRight: 12 }}
-              />
+              /> */}
               {/* <Select
                 defaultValue="BRL"
                 options={currencyOptions}
@@ -105,9 +107,9 @@ export default function FinanceDashboard() {
               <Col xs={24} sm={12} md={12} lg={6}>
                 <Card
                   style={{ height: "100%" }}
-                  title="Saldo consolidado"
+                  title="Consolidated Balance"
                   extra={
-                    <Tooltip title="O saldo consolidado é o saldo total de todas as carteiras. Ele é calculado somando o saldo de todas as carteiras e subtraindo o saldo de todas as despesas.">
+                    <Tooltip title="The consolidated balance is the total balance of all wallets. It is calculated by summing the balance of all wallets and subtracting the balance of all expenses.">
                       <InfoCircleOutlined style={{ color: token.colorText }} />
                     </Tooltip>
                   }
@@ -131,10 +133,10 @@ export default function FinanceDashboard() {
                     {consolidatedBalance.balanceChange >= 0
                       ? ` +${consolidatedBalance.balanceChange.toFixed(
                           1
-                        )}% vs mês anterior`
+                        )}% vs previous month`
                       : ` ${consolidatedBalance.balanceChange.toFixed(
                           1
-                        )}% vs mês anterior`}
+                        )}% vs previous month`}
                   </Text>
                 </Card>
               </Col>
@@ -145,9 +147,9 @@ export default function FinanceDashboard() {
               <Col xs={24} sm={12} md={12} lg={6}>
                 <Card
                   style={{ height: "100%" }}
-                  title="Total de receitas"
+                  title="Total Income"
                   extra={
-                    <Tooltip title="O total de receitas é a soma de todas as receitas. Ele é calculado somando o saldo de todas as carteiras.">
+                    <Tooltip title="The total income is the sum of all incomes. It is calculated by summing the balance of all wallets.">
                       <InfoCircleOutlined style={{ color: token.colorText }} />
                     </Tooltip>
                   }
@@ -181,9 +183,9 @@ export default function FinanceDashboard() {
               <Col xs={24} sm={12} md={12} lg={6}>
                 <Card
                   style={{ height: "100%" }}
-                  title="Total de despesas"
+                  title="Total Expenses"
                   extra={
-                    <Tooltip title="O total de despesas é a soma de todas as despesas. Ele é calculado somando o saldo de todas as carteiras.">
+                    <Tooltip title="The total expenses are the sum of all expenses. It is calculated by summing the balance of all wallets.">
                       <InfoCircleOutlined style={{ color: token.colorText }} />
                     </Tooltip>
                   }
@@ -207,10 +209,10 @@ export default function FinanceDashboard() {
                     {totalExpenses.expenseChange >= 0
                       ? ` +${totalExpenses.expenseChange.toFixed(
                           1
-                        )}% vs mês anterior`
+                        )}% vs previous month`
                       : ` ${totalExpenses.expenseChange.toFixed(
                           1
-                        )}% vs mês anterior`}
+                        )}% vs previous month`}
                   </Text>
                 </Card>
               </Col>
@@ -221,9 +223,9 @@ export default function FinanceDashboard() {
               <Col xs={24} sm={12} md={12} lg={6}>
                 <Card
                   style={{ height: "100%" }}
-                  title="Desvio de Entrada x Saída"
+                  title="Income vs Expenses Deviation"
                   extra={
-                    <Tooltip title="O desvio de entrada x saída é a diferença entre as receitas e as despesas. Ele é calculado subtraindo o total de despesas do total de receitas.">
+                    <Tooltip title="The income vs expenses deviation is the difference between the income and the expenses. It is calculated by subtracting the total expenses from the total income.">
                       <InfoCircleOutlined style={{ color: token.colorText }} />
                     </Tooltip>
                   }
@@ -238,7 +240,7 @@ export default function FinanceDashboard() {
                     />
                   </Title>
                   <Text type="secondary">
-                    Saldo do mês:
+                    Monthly Balance:
                     {
                       <span
                         style={{
@@ -260,9 +262,9 @@ export default function FinanceDashboard() {
 
           {/* Chart */}
           <Card
-            title="Receitas e despesas por semana"
+            title="Income vs Expenses by Week"
             extra={
-              <Tooltip title="O gráfico de receitas e despesas por semana é um gráfico que mostra as receitas e despesas por semana. Ele é calculado somando as receitas e despesas por semana.">
+              <Tooltip title="The income vs expenses by week chart is a chart that shows the income and expenses by week. It is calculated by summing the income and expenses by week.">
                 <InfoCircleOutlined style={{ color: token.colorText }} />
               </Tooltip>
             }
@@ -319,9 +321,9 @@ export default function FinanceDashboard() {
 
           {/* Wallets */}
           <Card
-            title="Carteiras"
+            title="Wallets"
             extra={
-              <Tooltip title="As carteiras são as carteiras que você tem. Elas são usadas para categorizar as transações.">
+              <Tooltip title="The wallets are the wallets that you have. They are used to categorize the transactions.">
                 <InfoCircleOutlined style={{ color: token.colorText }} />
               </Tooltip>
             }
@@ -346,9 +348,9 @@ export default function FinanceDashboard() {
 
           {/* Transactions */}
           <Card
-            title="Transações recentes"
+            title="Recent Transactions"
             extra={
-              <Tooltip title="As transações recentes são as transações que você tem. Elas são usadas para mostrar as transações mais recentes.">
+              <Tooltip title="The recent transactions are the transactions that you have. They are used to show the most recent transactions.">
                 <InfoCircleOutlined style={{ color: token.colorText }} />
               </Tooltip>
             }
@@ -356,15 +358,15 @@ export default function FinanceDashboard() {
             <Table
               dataSource={transactions}
               columns={[
-                { title: "Data", dataIndex: "date" },
+                { title: "Date", dataIndex: "date" },
                 {
-                  title: "Categoria",
+                  title: "Category",
                   dataIndex: "category",
                   render: (cat: string, record: TransactionItem) => <Tag color={record.categoryColor}>{cat}</Tag>,
                 },
-                { title: "Descrição", dataIndex: "description" },
+                { title: "Description", dataIndex: "description" },
                 {
-                  title: "Valor",
+                  title: "Value",
                   dataIndex: "value",
                   render: (val: number) => (
                     <Tag color={val < 0 ? "red" : "green"}>
@@ -375,7 +377,7 @@ export default function FinanceDashboard() {
                     </Tag>
                   ),
                 },
-                { title: "Carteira", dataIndex: "wallet" },
+                { title: "Wallet", dataIndex: "wallet" },
               ]}
               pagination={false}
               rowKey={(r) => r.date + r.description}

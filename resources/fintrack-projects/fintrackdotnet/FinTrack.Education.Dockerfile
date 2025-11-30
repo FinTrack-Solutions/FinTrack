@@ -21,5 +21,8 @@ RUN dotnet publish "./FinTrack.Education.csproj" -c release -o /app/publish /p:U
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "FinTrack.Education.dll"]
+
+COPY FinTrack.Education/write-pem.sh .
+RUN chmod +x write-pem.sh
+ENTRYPOINT ["./write-pem.sh"]
 

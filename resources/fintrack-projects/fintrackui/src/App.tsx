@@ -73,7 +73,7 @@ function App() {
               style={initialized ? mountedStyle : unmountedStyle}
             >
               <Refine
-                dataProvider={dataProvider("http://localhost:5166/api")}
+                dataProvider={dataProvider("https://ti2noh00yk.execute-api.us-east-1.amazonaws.com/api")}
                 notificationProvider={useNotificationProvider}
                 routerProvider={routerProvider}
                 authProvider={authProvider}

@@ -8,6 +8,8 @@ using FinTrack.Education.Services;
 using FinTrack.Infrastructure.DTO;
 using FinTrack.Infrastructure.Interfaces;
 using FinTrack.Infrastructure.Services;
+using FinTrack.Model.Entities;
+using FinTrack.Model.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 
@@ -112,7 +114,55 @@ app.UseMiddleware<ApiGatewayUserContextMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Seed initial data
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<FintrackDbContext>();
+    
+    // Check if any courses exist
+    var hasCourses = await context.Courses.AnyAsync();
+    
+    if (!hasCourses)
+    {
+        // Get or create a default category
+        var category = await context.CourseCategories.FirstOrDefaultAsync();
+        if (category == null)
+        {
+            category = new CourseCategory
+            {
+                Id = Guid.NewGuid(),
+                Name = "General",
+                Description = "General course category",
+                CreatedAt = DateTime.Now.ToLocalTime(),
+                User = Guid.Empty // System user
+            };
+            context.CourseCategories.Add(category);
+            await context.SaveChangesAsync();
+        }
+        
+        // Create a default course
+        var course = new Course
+        {
+            Id = Guid.NewGuid(),
+            Title = "Welcome to FinTrack Education",
+            Description = "Get started with your financial education journey",
+            Aims = "Learn the basics of financial management",
+            Instructor = "FinTrack Team",
+            Level = CourseLevel.BEGINNER,
+            DurationMinutes = 30,
+            IsPublished = true,
+            LessonsLength = 0,
+            CategoryId = category.Id,
+            CreatedAt = DateTime.Now.ToLocalTime(),
+            User = Guid.Empty // System user
+        };
+        
+        context.Courses.Add(course);
+        await context.SaveChangesAsync();
+    }
+}
+
 app.MapControllers();
 app.MapHealthChecks("/health").AllowAnonymous();
 
-app.Run();
+await app.RunAsync();
