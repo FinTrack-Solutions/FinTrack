@@ -1,49 +1,49 @@
 # FinTrack 💰
 
-> Plataforma completa de gestão financeira pessoal e educação financeira
+> A complete platform for personal finance management and financial education
 
-FinTrack é uma aplicação web moderna para rastreamento de despesas, gestão de carteiras, análise financeira e educação financeira. Desenvolvida com arquitetura de microserviços, oferece uma experiência completa para controle e aprendizado sobre finanças pessoais.
+FinTrack is a modern web application for expense tracking, wallet management, financial analysis and financial education. Built on a microservices architecture, it offers a complete experience for managing and learning about personal finances.
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![Status](https://img.shields.io/badge/status-in%20development-yellow)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-## 📋 Índice
+## 📋 Table of Contents
 
-- [Características](#-características)
-- [Arquitetura](#-arquitetura)
-- [Tecnologias](#-tecnologias)
-- [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Pré-requisitos](#-pré-requisitos)
-- [Instalação](#-instalação)
-- [Executando o Projeto](#-executando-o-projeto)
-- [Documentação](#-documentação)
-- [Roadmap](#-roadmap)
-- [Contribuindo](#-contribuindo)
-- [Licença](#-licença)
+- [Features](#-features)
+- [Architecture](#️-architecture)
+- [Technologies](#️-technologies)
+- [Project Structure](#-project-structure)
+- [Prerequisites](#-prerequisites)
+- [Installation](#-installation)
+- [Running the Project](#-running-the-project)
+- [Documentation](#-documentation)
+- [Roadmap](#️-roadmap)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-## ✨ Características
+## ✨ Features
 
-### Gestão Financeira
-- 📊 **Rastreamento de Despesas**: Registro detalhado de gastos com categorização
-- 💳 **Gestão de Carteiras**: Múltiplas carteiras com diferentes tipos e moedas
-- 📈 **Dashboard Analítico**: Visualização de KPIs e métricas financeiras
-- 🏷️ **Categorização**: Organização de despesas por categorias personalizáveis
+### Financial Management
+- 📊 **Expense Tracking**: Detailed spending records with categorization
+- 💳 **Wallet Management**: Multiple wallets with different types and currencies
+- 📈 **Analytics Dashboard**: Visualization of KPIs and financial metrics
+- 🏷️ **Categorization**: Organize expenses into customizable categories
 
-### Educação Financeira
-- 🎓 **Cursos Online**: Sistema completo de cursos sobre finanças pessoais
-- 📚 **Módulos e Lições**: Estrutura hierárquica de conteúdo educacional
-- ✅ **Acompanhamento de Progresso**: Tracking de conclusão de cursos e lições
-- 🎯 **Planos de Aprendizado**: Caminhos personalizados de estudo
+### Financial Education
+- 🎓 **Online Courses**: A complete course system on personal finance
+- 📚 **Modules and Lessons**: Hierarchical structure for educational content
+- ✅ **Progress Tracking**: Track completion of courses and lessons
+- 🎯 **Learning Plans**: Personalized study paths
 
-### Infraestrutura
-- 🔐 **Autenticação Segura**: Integração com Keycloak e login social (Google)
-- 🔒 **Autorização por Roles**: Sistema de permissões (user, manager, admin)
-- ☁️ **Cloud-Ready**: Preparado para deploy na AWS com ECS/EKS
-- 🐳 **Containerizado**: Docker e Docker Compose para desenvolvimento local
+### Infrastructure
+- 🔐 **Secure Authentication**: Keycloak integration with social login (Google)
+- 🔒 **Role-Based Authorization**: Permission system (user, manager, admin)
+- ☁️ **Cloud-Ready**: Prepared for AWS deployment with ECS/EKS
+- 🐳 **Containerized**: Docker and Docker Compose for local development
 
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
-O FinTrack utiliza uma arquitetura de microserviços com os seguintes componentes:
+FinTrack uses a microservices architecture with the following components:
 
 ```
 ┌─────────────────┐
@@ -72,106 +72,106 @@ O FinTrack utiliza uma arquitetura de microserviços com os seguintes componente
               └──────────────────┘
 ```
 
-### Microserviços Backend
+### Backend Microservices
 
-- **FinTrack.Expenses**: Gestão de despesas, carteiras e categorias
-- **FinTrack.Education**: Sistema de cursos e progresso educacional
-- **FinTrack.Analytics**: Dashboard e análise de KPIs financeiros
-- **FinTrack.Database**: Camada de acesso a dados (Entity Framework Core)
-- **FinTrack.Model**: Entidades e DTOs compartilhados
-- **FinTrack.Infrastructure**: Serviços e utilitários compartilhados
+- **FinTrack.Expenses**: Management of expenses, wallets and categories
+- **FinTrack.Education**: Course system and learning progress
+- **FinTrack.Analytics**: Dashboard and financial KPI analysis
+- **FinTrack.Database**: Data access layer (Entity Framework Core)
+- **FinTrack.Model**: Shared entities and DTOs
+- **FinTrack.Infrastructure**: Shared services and utilities
 
-## 🛠️ Tecnologias
+## 🛠️ Technologies
 
 ### Frontend
-- **React 19** - Biblioteca UI
-- **TypeScript** - Tipagem estática
-- **Refine** - Framework para aplicações B2B/admin
-- **Ant Design** - Componentes UI
-- **Keycloak.js** - Autenticação
+- **React 19** - UI library
+- **TypeScript** - Static typing
+- **Refine** - Framework for B2B/admin applications
+- **Ant Design** - UI components
+- **Keycloak.js** - Authentication
 - **Vite** - Build tool
-- **React Router** - Roteamento
+- **React Router** - Routing
 
 ### Backend
-- **.NET 7+** - Framework de aplicação
+- **.NET 7+** - Application framework
 - **ASP.NET Core** - Web API
 - **Entity Framework Core** - ORM
-- **PostgreSQL** - Banco de dados
-- **Keycloak** - Gerenciamento de identidade
-- **Swagger/OpenAPI** - Documentação de API
+- **PostgreSQL** - Database
+- **Keycloak** - Identity management
+- **Swagger/OpenAPI** - API documentation
 
-### Infraestrutura
-- **Docker** - Containerização
-- **Docker Compose** - Orquestração local
-- **AWS ECS/EKS** - Orquestração em produção
-- **AWS RDS** - Banco de dados gerenciado
-- **AWS API Gateway** - Gateway de APIs
-- **AWS S3** - Armazenamento de objetos
-- **AWS Route53 + ACM** - DNS e certificados SSL
+### Infrastructure
+- **Docker** - Containerization
+- **Docker Compose** - Local orchestration
+- **AWS ECS/EKS** - Production orchestration
+- **AWS RDS** - Managed database
+- **AWS API Gateway** - API gateway
+- **AWS S3** - Object storage
+- **AWS Route53 + ACM** - DNS and SSL certificates
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
 fintrack/
-├── assets/                          # Recursos estáticos
+├── assets/                          # Static assets
 │   └── logo-neon.png
-├── docs/                            # Documentação
+├── docs/                            # Documentation
 │   └── cloud-resources.drawio
 ├── resources/
 │   ├── fintrack-projects/
-│   │   ├── fintrackdotnet/          # Backend .NET
-│   │   │   ├── FinTrack.Expenses/   # Microserviço de despesas
-│   │   │   ├── FinTrack.Education/  # Microserviço educacional
-│   │   │   ├── FinTrack.Analytics/  # Microserviço de analytics
-│   │   │   ├── FinTrack.Database/   # Camada de dados
-│   │   │   ├── FinTrack.Model/      # Entidades e DTOs
-│   │   │   ├── FinTrack.Infrastructure/ # Utilitários
+│   │   ├── fintrackdotnet/          # .NET backend
+│   │   │   ├── FinTrack.Expenses/   # Expenses microservice
+│   │   │   ├── FinTrack.Education/  # Education microservice
+│   │   │   ├── FinTrack.Analytics/  # Analytics microservice
+│   │   │   ├── FinTrack.Database/   # Data layer
+│   │   │   ├── FinTrack.Model/      # Entities and DTOs
+│   │   │   ├── FinTrack.Infrastructure/ # Utilities
 │   │   │   └── docker-compose/      # Docker Compose
-│   │   ├── fintrackui/              # Frontend React
+│   │   ├── fintrackui/              # React frontend
 │   │   │   ├── src/
-│   │   │   │   ├── components/      # Componentes React
-│   │   │   │   ├── pages/           # Páginas
+│   │   │   │   ├── components/      # React components
+│   │   │   │   ├── pages/           # Pages
 │   │   │   │   ├── providers/       # Providers (auth, data)
-│   │   │   │   └── routes/          # Configuração de rotas
+│   │   │   │   └── routes/          # Route configuration
 │   │   │   └── package.json
-│   │   └── fintrackidentity/        # Configuração Keycloak
+│   │   └── fintrackidentity/        # Keycloak configuration
 │   │       └── docker-compose.yml
 │   └── ...
 ├── LICENSE
 └── README.md
 ```
 
-## 📦 Pré-requisitos
+## 📦 Prerequisites
 
-Antes de começar, certifique-se de ter instalado:
+Before you start, make sure you have installed:
 
 - **.NET SDK 7+** - [Download](https://dotnet.microsoft.com/download)
-- **Node.js 18+** e npm - [Download](https://nodejs.org/)
-- **Docker** e **Docker Compose** - [Download](https://www.docker.com/get-started)
-- **PostgreSQL 15+** (opcional, pode usar Docker)
+- **Node.js 18+** and npm - [Download](https://nodejs.org/)
+- **Docker** and **Docker Compose** - [Download](https://www.docker.com/get-started)
+- **PostgreSQL 15+** (optional, Docker can be used instead)
 - **Git** - [Download](https://git-scm.com/)
 
-## 🚀 Instalação
+## 🚀 Installation
 
-### 1. Clone o repositório
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/seu-usuario/fintrack.git
 cd fintrack
 ```
 
-### 2. Configure o banco de dados
+### 2. Set up the database
 
-Inicie o PostgreSQL usando Docker Compose:
+Start PostgreSQL using Docker Compose:
 
 ```bash
 cd resources/fintrack-projects/fintrackdotnet/docker-compose
 docker-compose up -d postgres
 ```
 
-### 3. Configure as variáveis de ambiente
+### 3. Configure environment variables
 
-Crie arquivos `.env` ou configure as variáveis necessárias:
+Create `.env` files or set the required variables:
 
 **Backend** (`FinTrack.*/appsettings.Development.json`):
 ```json
@@ -182,13 +182,13 @@ Crie arquivos `.env` ou configure as variáveis necessárias:
 }
 ```
 
-**Frontend**: Configure a URL da API e do Keycloak conforme necessário.
+**Frontend**: Configure the API and Keycloak URLs as needed.
 
-## 💻 Executando o Projeto
+## 💻 Running the Project
 
-### Backend (Microserviços)
+### Backend (Microservices)
 
-Para executar cada microserviço:
+To run each microservice:
 
 ```bash
 # Expenses Service
@@ -204,7 +204,7 @@ cd resources/fintrack-projects/fintrackdotnet/FinTrack.Analytics
 dotnet run
 ```
 
-Ou execute todos via Docker Compose (quando configurado).
+Or run them all via Docker Compose (once configured).
 
 ### Frontend
 
@@ -214,121 +214,121 @@ npm install
 npm run dev
 ```
 
-O frontend estará disponível em `http://localhost:5173` (porta padrão do Vite).
+The frontend will be available at `http://localhost:5173` (Vite's default port).
 
-### Keycloak (Autenticação)
+### Keycloak (Authentication)
 
 ```bash
 cd resources/fintrack-projects/fintrackidentity
 docker-compose up -d
 ```
 
-Acesse o console do Keycloak em `http://localhost:8080`.
+Open the Keycloak console at `http://localhost:8080`.
 
-## 📚 Documentação
+## 📚 Documentation
 
 ### API Documentation
 
-Cada microserviço expõe documentação Swagger quando executado em modo Development:
+Each microservice exposes Swagger documentation when running in Development mode:
 - Expenses: `http://localhost:5001/swagger`
 - Education: `http://localhost:5002/swagger`
 - Analytics: `http://localhost:5003/swagger`
 
-### Entidades Principais
+### Main Entities
 
-- **Expense**: Despesa financeira
-- **Wallet**: Carteira/Conta bancária
-- **ExpenseCategory**: Categoria de despesa
-- **Course**: Curso de educação financeira
-- **CourseModule**: Módulo do curso
-- **CourseLesson**: Lição do módulo
-- **CourseProgress**: Progresso do usuário no curso
+- **Expense**: A financial expense
+- **Wallet**: Wallet/bank account
+- **ExpenseCategory**: Expense category
+- **Course**: Financial education course
+- **CourseModule**: Course module
+- **CourseLesson**: Module lesson
+- **CourseProgress**: User's progress in a course
 
 ## 🗺️ Roadmap
 
-### ✅ Fase 1 - Ambiente Local
-- [x] Criar estrutura inicial do repositório
-- [x] Configurar docker-compose.yml
-- [ ] Criar arquivo .env central
+### ✅ Phase 1 - Local Environment
+- [x] Create initial repository structure
+- [x] Configure docker-compose.yml
+- [ ] Create central .env file
 
-### 🔄 Fase 2 - Autenticação
-- [x] Adicionar Keycloak no docker-compose.yml
-- [x] Criar realm `fintrack`
-- [x] Criar clients `frontend-client` e `gateway-client`
-- [x] Criar roles básicas (user, manager, admin)
-- [ ] Adicionar Identity Provider Google
-- [ ] Integração com e-mails (AWS SES)
+### 🔄 Phase 2 - Authentication
+- [x] Add Keycloak to docker-compose.yml
+- [x] Create `fintrack` realm
+- [x] Create `frontend-client` and `gateway-client` clients
+- [x] Create basic roles (user, manager, admin)
+- [ ] Add Google Identity Provider
+- [ ] Email integration (AWS SES)
 
-### 🔄 Fase 3 - Backend
-- [x] Criar template de microserviço
-- [x] Controle de acesso com [Authorize]
-- [x] Criar Dockerfile para cada serviço
-- [x] Criar migrations e seeds
-- [x] Conectar microserviços ao banco
-- [ ] Adicionar Serilog, Swagger e Health checks
-- [ ] Feature: gestão de usuários
-- [ ] Feature: dashboard principal
-- [ ] Feature: exportação de dados/relatórios
-- [ ] Feature: integração com Open Finance (scraping job)
-- [ ] Feature: integração com investimentos + dashboard
+### 🔄 Phase 3 - Backend
+- [x] Create microservice template
+- [x] Access control with [Authorize]
+- [x] Create a Dockerfile for each service
+- [x] Create migrations and seeds
+- [x] Connect microservices to the database
+- [ ] Add Serilog, Swagger and health checks
+- [ ] Feature: user management
+- [ ] Feature: main dashboard
+- [ ] Feature: data/report export
+- [ ] Feature: Open Finance integration (scraping job)
+- [ ] Feature: investments integration + dashboard
 
-### 🔄 Fase 4 - Frontend
-- [x] Criar app Refine
-- [x] Configurar provider Keycloak
-- [x] Implementar login/logout
-- [x] Testar integração com backend
-- [ ] Criar dashboard
-- [ ] Implementar tela de preferências
+### 🔄 Phase 4 - Frontend
+- [x] Create Refine app
+- [x] Configure Keycloak provider
+- [x] Implement login/logout
+- [x] Test backend integration
+- [ ] Create dashboard
+- [ ] Implement preferences screen
 
-### ✅ Fase 5 - Infraestrutura AWS
-- [x] Provisionar VPC e sub-redes
-- [x] Criar RDS Postgres
-- [x] Criar ECS/EKS cluster
-- [x] Criar API Gateway público
-- [x] Implantar Keycloak em ECS
-- [x] Configurar domínio HTTPS (Route53 + ACM)
-- [ ] Desenhar diagramas
+### ✅ Phase 5 - AWS Infrastructure
+- [x] Provision VPC and subnets
+- [x] Create RDS Postgres
+- [x] Create ECS/EKS cluster
+- [x] Create public API Gateway
+- [x] Deploy Keycloak on ECS
+- [x] Configure HTTPS domain (Route53 + ACM)
+- [ ] Draw diagrams
 
-### 📋 Fase 6 - CI/CD
-- [ ] Configurar GitHub Actions / GitLab CI
-- [ ] Criar workflow de build e push para ECR
-- [ ] Configurar deploy automático no ECS
+### 📋 Phase 6 - CI/CD
+- [ ] Configure GitHub Actions / GitLab CI
+- [ ] Create build and push-to-ECR workflow
+- [ ] Configure automatic deployment to ECS
 
-### 📋 Fase 7 - Observabilidade
-- [ ] Adicionar logging centralizado
-- [ ] Adicionar health endpoints e monitoramento
-- [ ] Implementar tracing com OpenTelemetry
-- [ ] Revisar CORS e expiração dos tokens
+### 📋 Phase 7 - Observability
+- [ ] Add centralized logging
+- [ ] Add health endpoints and monitoring
+- [ ] Implement tracing with OpenTelemetry
+- [ ] Review CORS and token expiration
 
-### 📋 Fase 8 - Go-Live
-- [x] Registrar domínio
-- [x] Configurar ACM + Route53
-- [ ] Atualizar Keycloak com URLs públicas
-- [ ] Testar fluxo completo
-- [ ] Fazer smoke tests e métricas iniciais
+### 📋 Phase 8 - Go-Live
+- [x] Register domain
+- [x] Configure ACM + Route53
+- [ ] Update Keycloak with public URLs
+- [ ] Test the full flow
+- [ ] Run smoke tests and collect initial metrics
 
-### 📋 Fase 9 - Integração Langchain
-- [ ] Implementar Q&A
-- [ ] Implementar ações via REST API (MCP?)
+### 📋 Phase 9 - LangChain Integration
+- [ ] Implement Q&A
+- [ ] Implement actions via REST API (MCP?)
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-Contribuições são bem-vindas! Por favor:
+Contributions are welcome! Please:
 
-1. Faça um Fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/MinhaFeature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona MinhaFeature'`)
-4. Push para a branch (`git push origin feature/MinhaFeature`)
-5. Abra um Pull Request
+1. Fork the project
+2. Create a branch for your feature (`git checkout -b feature/MyFeature`)
+3. Commit your changes (`git commit -m 'Add MyFeature'`)
+4. Push to the branch (`git push origin feature/MyFeature`)
+5. Open a Pull Request
 
-## 📄 Licença
+## 📄 License
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-## 👥 Autor
+## 👥 Author
 
-Desenvolvido com 💚 pela equipe FinTrack
+Built with 💚 by the FinTrack team
 
 ---
 
-⭐ Se este projeto foi útil para você, considere dar uma estrela!
+⭐ If you found this project useful, consider giving it a star!
