@@ -24,7 +24,7 @@ services:
     container_name: fintrack-expenses
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
-      ConnectionStrings__DefaultConnection: "Server=postgres;Port=5432;Database=${DB_NAME:-fintrackDb};User Id=${DB_USER:-fintrack};Password=${DB_PASSWORD:-fintrack};"
+      ConnectionStrings__FintrackDb: "Server=postgres;Port=5432;Database=${DB_NAME:-fintrackDb};User Id=${DB_USER:-fintrack};Password=${DB_PASSWORD:-fintrack};"
     ports:
       - "8001:8080"
     depends_on:
@@ -43,7 +43,7 @@ services:
     container_name: fintrack-education
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
-      ConnectionStrings__DefaultConnection: "Server=postgres;Port=5432;Database=${DB_NAME:-fintrackDb};User Id=${DB_USER:-fintrack};Password=${DB_PASSWORD:-fintrack};"
+      ConnectionStrings__FintrackDb: "Server=postgres;Port=5432;Database=${DB_NAME:-fintrackDb};User Id=${DB_USER:-fintrack};Password=${DB_PASSWORD:-fintrack};"
     ports:
       - "8002:8080"
     depends_on:

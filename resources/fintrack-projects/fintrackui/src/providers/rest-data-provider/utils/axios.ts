@@ -22,7 +22,7 @@ axiosInstance.interceptors.response.use(
   (error) => {
     const errors = error.response?.data?.errors;
     
-    const normalizedErrors =2
+    const normalizedErrors =
       errors && typeof errors === "object"
         ? Object.fromEntries(
             Object.entries(errors).map(([key, value]) => [
